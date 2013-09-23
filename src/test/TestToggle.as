@@ -26,7 +26,7 @@ package test
 			toggle = new Toggle();
 			this.addChild(toggle);
 			toggle.addEventListener(MouseEvent.CLICK, onClick);
-			
+									
 			//toolbar
 			var btn:Button;
 			
