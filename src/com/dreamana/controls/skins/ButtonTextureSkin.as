@@ -49,50 +49,37 @@ package com.dreamana.controls.skins
 			var w:int = _width;
 			var h:int = _height;
 			var state:String = _props["state"];
+			
 			switch(state)
 			{
 				case Button.STATE_DOWN:
-					if( _downScale9Grid ) {
+					if(_downTexture) {
 						g = _face.graphics;
 						g.clear();
-						fill9Grid( g, _downTexture, getRectangle(0,0,w,h), _downScale9Grid, false);
-					}
-					else {
-						g = _face.graphics;
-						g.clear();
-						fillBitmap(g, _downTexture, getRectangle(0,0,w,h) );
-					}					
+						if(_downScale9Grid) fill9Grid( g, _downTexture, getRectangle(0,0,w,h), _downScale9Grid, false);
+						else fillBitmap(g, _downTexture, getRectangle(0,0,w,h) );
+					}			
 					_face.filters = _faceFilters0;
 					break;
 				
 				case Button.STATE_DISABLED:
-					if( _normalScale9Grid ) {
+					if(_normalTexture) {
 						g = _face.graphics;
 						g.clear();
-						fill9Grid( g, _normalTexture, getRectangle(0,0,w,h), _normalScale9Grid, false);
-					}
-					else {
-						g = _face.graphics;
-						g.clear();
-						fillBitmap(g, _normalTexture, getRectangle(0,0,w,h) );
+						if(_normalScale9Grid) fill9Grid( g, _normalTexture, getRectangle(0,0,w,h), _normalScale9Grid, false);
+						else fillBitmap(g, _normalTexture, getRectangle(0,0,w,h) );
 					}
 					_face.filters = _faceFilters1;
 					break;
 				
 				case Button.STATE_NORMAL:
-				
 				case Button.STATE_OVER:
-					
 				default:
-					if( _normalScale9Grid ) {
+					if(_normalTexture) {
 						g = _face.graphics;
 						g.clear();
-						fill9Grid( g, _normalTexture, getRectangle(0,0,w,h), _normalScale9Grid, false);
-					}
-					else {
-						g = _face.graphics;
-						g.clear();
-						fillBitmap(g, _normalTexture, getRectangle(0,0,w,h) );
+						if(_normalScale9Grid) fill9Grid( g, _normalTexture, getRectangle(0,0,w,h), _normalScale9Grid, false);
+						else fillBitmap(g, _normalTexture, getRectangle(0,0,w,h) );
 					}
 					_face.filters = _faceFilters0;
 					break;
