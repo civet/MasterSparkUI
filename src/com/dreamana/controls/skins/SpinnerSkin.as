@@ -110,7 +110,6 @@ package com.dreamana.controls.skins
 			
 			switch(state) {
 				case Spinner.STATE_DISABLED:
-					//TODO:
 					_incrementButton.enabled = false;
 					_decrementButton.enabled = false;
 					break;
@@ -119,7 +118,26 @@ package com.dreamana.controls.skins
 				default:
 					if(_incrementButton.enabled == false) _incrementButton.enabled = true;
 					if(_decrementButton.enabled == false) _decrementButton.enabled = true;
-					//TODO:
+					break;
+			}
+		}
+		
+		override public function setStyle(style:String, value:Object):void
+		{
+			switch(style) {
+				case "arrow-color":
+					_arrowColor = value as Number;
+					invalidate();
+					break;
+				
+				case "face-color":
+					_incrementButton.skin.setStyle("face-color", value as Number);
+					_decrementButton.skin.setStyle("face-color", value as Number);
+					break;
+				
+				case "border-color":
+					_incrementButton.skin.setStyle("border-color", value as Number);
+					_decrementButton.skin.setStyle("border-color", value as Number);
 					break;
 			}
 		}
