@@ -7,7 +7,7 @@ package com.dreamana.controls
 	import flash.events.MouseEvent;
 	
 	
-	public class Toggle extends SkinnableComponent
+	public class Toggle extends SkinnableComponent implements IToggle
 	{
 		//mouse state
 		public static const STATE_NORMAL:String = "normal";
@@ -16,7 +16,7 @@ package com.dreamana.controls
 		public static const STATE_DISABLED:String = "disabled";
 		
 		protected var _selected:Boolean;
-		
+		protected var _autoToggleEnabled:Boolean = true;
 		
 		public function Toggle()
 		{
@@ -81,8 +81,8 @@ package com.dreamana.controls
 			if(_enabled) changeState( (event.target == this)? STATE_OVER : STATE_NORMAL );
 			else changeState( STATE_DISABLED );
 			
-			//toggle
-			if(_enabled && event.target == this && toggleEnabled == true)
+			//auto toggle
+			if(_enabled && event.target == this && _autoToggleEnabled)
 			{
 				_selected = !_selected;
 				
@@ -128,6 +128,10 @@ package com.dreamana.controls
 			changeSelection( _selected );
 		}
 		
-		public var toggleEnabled:Boolean = true;
+		public function get autoToggleEnabled():Boolean { return _autoToggleEnabled; }
+		public function set autoToggleEnabled(value:Boolean):void
+		{
+			_autoToggleEnabled = value;
+		}
 	}
 }
